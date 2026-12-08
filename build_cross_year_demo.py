@@ -1,7 +1,7 @@
 """Generate explicitly synthetic PDF fixtures from last year's combined lunch ledger."""
 import sys, json, re
 from pathlib import Path
-sys.path.insert(0, 'tmp/python_deps')
+sys.path.insert(0, '封存/tmp/python_deps')
 import xlrd
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics

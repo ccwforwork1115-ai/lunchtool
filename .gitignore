@@ -13,3 +13,4 @@ node_modules/
 *.csv
 *.png
 /跨年度測試/
+/封存/

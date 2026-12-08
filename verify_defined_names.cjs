@@ -4,9 +4,9 @@ const fs=require('fs'),path=require('path'),assert=require('assert');
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
  try {
  const page=await browser.newPage();
- const html=fs.readFileSync('index.html','utf8').replace('</script></body>','\nwindow.repairApi={cleanInvalidDefinedNames,convertLedgerFiles,decodeB64,DEFAULT_TEMPLATE};\n</script></body>');
+ const html=fs.readFileSync('午餐明細帳轉換工具.html','utf8').replace('</script></body>','\nwindow.repairApi={cleanInvalidDefinedNames,convertLedgerFiles,decodeB64,DEFAULT_TEMPLATE};\n</script></body>');
  await page.route('**/*',route=>route.request().url().startsWith('file:')?route.fulfill({contentType:'text/html',body:html}):route.continue());
- await page.goto('file:///'+path.resolve('index.html').replace(/\\/g,'/'));
+ await page.goto('file:///'+path.resolve('午餐明細帳轉換工具.html').replace(/\\/g,'/'));
  await page.waitForFunction(()=>window.repairApi);
  const result=await page.evaluate(async()=>{
  const {cleanInvalidDefinedNames,convertLedgerFiles,decodeB64,DEFAULT_TEMPLATE}=window.repairApi;
